@@ -27,3 +27,16 @@ SELECT
 	GETDATE() AS [Fecha_Registro]
 FROM TURISMOPERU_JLLB.JLLB.Nacionalidad;
 
+
+-- CARGAR DATOS TABLA REGION (DEPARTAMENTOS)
+SELECT * FROM JDCC.Region;
+SELECT * FROM TURISMOPERU_JLLB.JLLB.region;
+
+INSERT INTO JDCC.Region
+SELECT 
+	nombreregion as [Nombre_Region],
+	codigo_ubigeo as [Codigo_Ubigeo],
+	id_pais as [ID_Pais],
+	GETDATE() AS [Fecha_Registro]
+FROM TURISMOPERU_JLLB.JLLB.region;
+
