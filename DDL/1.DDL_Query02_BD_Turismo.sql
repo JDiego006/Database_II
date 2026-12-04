@@ -693,6 +693,8 @@ CREATE TABLE Transporte.Vehiculo (
     CONSTRAINT PK_Vehiculo PRIMARY KEY (ID_Vehiculo),
     ID_Proveedor INT NOT NULL,
     CONSTRAINT FK_Vehiculo_Proveedor FOREIGN KEY (ID_Proveedor) REFERENCES Compras.Proveedor(ID_Persona),
+    ID_Tipo_Transporte INT NOT NULL,
+    CONSTRAINT FK_Transporte_Tipo FOREIGN KEY (ID_Tipo_Transporte) REFERENCES Transporte.Tipo_Transporte(ID_Tipo_Transporte),
     Placa VARCHAR(10) NOT NULL,
     CONSTRAINT UQ_Placa UNIQUE (Placa),
     Marca VARCHAR(50),
