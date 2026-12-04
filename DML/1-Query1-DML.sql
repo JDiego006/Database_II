@@ -40,3 +40,27 @@ SELECT
 	GETDATE() AS [Fecha_Registro]
 FROM TURISMOPERU_JLLB.JLLB.region;
 
+-- CARGAR DATOS TABLA SUBREGION (PROVINCIAS)
+SELECT * FROM JDCC.SubRegion;
+SELECT * FROM TURISMOPERU_JLLB.JLLB.subregion;
+
+INSERT INTO JDCC.SubRegion
+SELECT 
+	nombresubregion as [Nombre_SubRegion],
+	codigo_ubigeo as [Codigo_Ubigeo],
+	id_region as [ID_Region],
+	GETDATE() AS [Fecha_Registro]
+FROM TURISMOPERU_JLLB.JLLB.subregion;
+
+
+-- CARGAR DATOS TABLA CIUDAD (DISTRITOS)
+SELECT * FROM JDCC.Ciudad;
+SELECT * FROM TURISMOPERU_JLLB.JLLB.ciudad;
+
+INSERT INTO JDCC.Ciudad
+SELECT 
+	nombreciudad as [Nombre_Ciudad],
+	codigo_ubigeo as [Codigo_Ubigeo],
+	GETDATE() AS [Fecha_Registro],
+	id_subregion as [ID_SubRegion]
+FROM TURISMOPERU_JLLB.JLLB.ciudad;
