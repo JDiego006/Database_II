@@ -1,4 +1,7 @@
 
+USE Turismo_JDCC;
+GO
+
 SELECT 
 	s.name as Esquema,
 	t.name as Tabla,

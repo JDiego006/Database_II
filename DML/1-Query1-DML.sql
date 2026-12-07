@@ -64,3 +64,30 @@ SELECT
 	GETDATE() AS [Fecha_Registro],
 	id_subregion as [ID_SubRegion]
 FROM TURISMOPERU_JLLB.JLLB.ciudad;
+
+
+-- CARGAR DATOS TABLA DIRECCION
+
+SELECT * FROM JDCC.Direccion;
+SELECT * FROM TURISMOPERU_JLLB.JLLB.direccion;
+
+INSERT INTO JDCC.direccion
+SELECT
+    id_ciudad as [ID_Ciudad],
+    -- Extraer tipo de vía
+    LEFT(calle, CHARINDEX(' ', calle) - 1) AS Tipo_Calle,
+    -- Extraer nombre de la calle
+	GETDATE() as fecha_registro,
+    LTRIM(
+        SUBSTRING(
+		calle,
+		CHARINDEX(' ', calle) + 1,
+        LEN(calle)
+    )) AS Calle,
+    numero as [Numero],
+    referencia as [Referencia],
+    codigo_postal as [Codigo_Postal],
+    latitud as [Latitud],
+    longitud as [Longitud], 
+    altitud as [Altitud]
+FROM TURISMOPERU_JLLB.jllb.DIRECCION
