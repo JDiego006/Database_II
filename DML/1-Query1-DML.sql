@@ -288,5 +288,65 @@ SELECT
 	GETDATE() AS [Fecha_Registro]
 FROM TURISMOPERU_JLLB.JLLB.Persona;
 
+SELECT * FROM Compras.Proveedor;
+SELECT * FROM Turismo_JLLB.Compras.Proveedor;
 
-		
+INSERT INTO Turismo_JDCC.Compras.Proveedor
+SELECT 
+	idpersona AS [ID_Persona],
+	idcat_proveedor as [ID_Categoria_Proveedor],
+	cod_proveedor as [Codigo_Proveedor],
+	fecha_inicio_relacion as [Fecha_Inicio_Relacion],
+	fecha_fin_relacion as [Fecha_Fin_Relacion],
+	sitio_web as [Sitio_Web],
+	requiere_contrato as [Requiere_Contrato],
+	observaciones as [Observaciones],
+	estado_proveedor as [Estado_Proveedor],
+	GETDATE() AS [Fecha_Registro]
+FROM Turismo_JLLB.Compras.Proveedor;
+
+	
+
+SELECT * FROM Turismo_JDCC.RRHH.Direccion_Proveedor;
+SELECT * FROM Turismo_JLLB.Compras.Direccion_Proveedor;
+
+INSERT INTO	Turismo_JDCC.RRHH.Direccion_Proveedor
+SELECT 
+	idpersona as [ID_Persona],
+	iddireccion as [ID_Direccion],
+	tipo_direccion as [Tipo_Direccion],
+	estado_proveedor as [Estado_Direccion],
+	getdate() as [Fecha_Registro],
+	es_principal as [Es_Principal]
+FROM Turismo_JLLB.Compras.Direccion_Proveedor
+WHERE tipo_direccion IN ('Casa', 'Envio', 'Física', 'Atención', 'Pago', 'Sucursal', 'Almacen', 'Operativa');
+
+-- Hospedaje Alojamiento
+SELECT * FROM Hospedaje.Alojamiento;
+SELECT * FROM TURISMOPERU_JLLB.JLLB.alojamiento;
+
+INSERT INTO Hospedaje.Alojamiento
+SELECT 
+	id_tipoalojamiento as [ID_Tipo_Alojamiento],
+	Nombre,
+	Telefono,
+	Email as [Correo],
+	Categoria_Estrellas,
+	GETDATE() AS [Fecha_Registro]
+FROM TURISMOPERU_JLLB.JLLB.alojamiento;
+
+-- Tabla direccion_alojamiento
+select * from Hospedaje.Direccion_Alojamiento;
+select * from TURISMOPERU_JLLB.JLLB.direccion_alojamiento
+
+insert into Hospedaje.Direccion_Alojamiento
+select 
+	id_alojamiento as [ID_Alojamiento],
+	id_direccion as [ID_Direccion],
+	tipo_direccion as [Tipo_Direccion],
+	Punto_Referencia as [Referencia],
+	es_principal as [Es_Principal],
+	GETDATE() as [Fecha_Registro]
+FROM TURISMOPERU_JLLB.JLLB.direccion_alojamiento
+
+
