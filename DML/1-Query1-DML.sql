@@ -350,3 +350,215 @@ select
 FROM TURISMOPERU_JLLB.JLLB.direccion_alojamiento
 
 
+-- Tipo_Habitacion
+SELECT * FROM Hospedaje.Tipo_Habitacion;
+SELECT * FROM Turismo_JLLB.Hospedaje.Tipo_Habitacion;
+
+insert into Hospedaje.Tipo_Habitacion
+select 
+	nombrehabitacion as [Nombre_Habitacion],
+	capacidad_persona as [Capacidad_Persona],
+	descripcion as [Descripcion],
+	GETDATE() AS [Fecha_Registro]
+FROM Turismo_JLLB.Hospedaje.Tipo_Habitacion;
+
+
+-- Habitacion
+
+ 
+select * from Hospedaje.Habitacion;
+select * from Turismo_JLLB.Hospedaje.Habitacion;
+
+INSERT INTO Hospedaje.Habitacion
+SELECT 
+	idpersona as [ID_Persona],
+	idalojamiento as [ID_Alojamiento],
+	numero_habitacion as [Numero_Habitacion],
+	idtipohabitacion as [ID_Tipo_Habitacion],
+	precio_noche as [Precio_Noche],
+	estado as [Estado],
+	descripcion as [Descripcion],
+	getdate() as [Fecha_Registro]
+FROM Turismo_JLLB.Hospedaje.Habitacion
+WHERE estado in ('Disponible', 'Ocupado', 'Mantenimiento');
+
+
+-- Vehiculo
+select * from Transporte.Vehiculo;
+select * from Turismo_JLLB.Transporte.Vehiculo;
+
+INSERT INTO Transporte.Vehiculo
+SELECT 
+	idproveedor as [ID_Proveedor],
+	idtipotransporte as [ID_Tipo_Transporte],
+	placa as [Placa],
+	marca as [Marca],
+	modelo as [Modelo],
+	capacidad_pasajeros as [Capacidad_Pasajeros],
+	anio_fabricacion as [Anio_Fabricacion],
+	precio_km as [Precio_KM],
+	precio_hora as [Precio_Hora],
+	precio_dia as [Precio_Dia],
+	estado_vehiculo as [Estado_Vehiculo],
+	GETDATE() AS [Fecha_Registro]
+FROM Turismo_JLLB.Transporte.Vehiculo;
+
+
+-- Paquete_Hospedaje
+select * from Lugar.Paquete_Hospedaje;
+select * from Turismo_JLLB.Lugar.Paquete_Hospedaje
+
+insert into Lugar.Paquete_Hospedaje
+select 
+	idpaquete as [ID_Paquete],
+	idproveedor as [ID_Proveedor],
+	noches as [Noches],
+	precio_noche as [Precio_Noche],
+	GETDATE() AS [Fecha_Registro]
+FROM Turismo_JLLB.Lugar.Paquete_Hospedaje;
+
+
+-- Empleado
+
+select * from RRHH.Empleado;
+select * from Turismo_JLLB.RRHH.Empleado;
+
+INSERT INTO RRHH.Empleado
+SELECT 
+	idpersona as [ID_Persona],
+	idcargo as [ID_Cargo],
+	GETDATE() AS [Fecha_Registro],
+	cod_empleado as [Cod_Empleado],
+	fecha_ingreso as [Fecha_Ingreso],
+	fecha_cese as [Fecha_Cese],
+	tipo_contrato as [Tipo_Contrato],
+	estado_laboral as [Estado_Laboral],
+	regimen_laboral as [Jornada_Laboral],
+	regimen_laboral as [Regimen_Laboral],
+	id_supervisor as [ID_Supervisor],
+	contacto_emergencia as [Contacto_Emergencia],
+	telefono_emergencia as [Telefono_Emergencia],
+	observaciones as [Observaciones]
+FROM Turismo_JLLB.RRHH.Empleado;
+
+-- Direccion_Empleado
+
+SELECT * FROM RRHH.Direccion_Empleado;
+SELECT * FROM Turismo_JLLB.RRHH.Direccion_Empleado;
+
+INSERT INTO RRHH.Direccion_Empleado
+SELECT 
+	idpersona as [ID_Persona],
+	iddireccion as [ID_Direccion],
+	tipo_direccion as [Tipo_Direccion],
+	estado_direccion as [Estado_Direccion],
+	getdate() as [Fecha_Direccion],
+	es_principal as Es_Principal
+FROM Turismo_JLLB.RRHH.Direccion_Empleado;
+
+-- Cliente
+SELECT * FROM Ventas.Cliente;
+SELECT * FROM Turismo_JLLB.Ventas.Cliente;
+
+INSERT INTO Ventas.Cliente
+SELECT 
+	idpersona as [ID_Persona],
+	getdate() as [Fecha_Registro],
+	fecha_nacimiento as [Fecha_Nacimiento],
+	genero as [Genero],
+	preferencias_viaje as [Preferencias_Viaje],
+	contacto_emergencia as [Contacto_Emergencia],
+	telefono_emergencia as [Telefono_Emergencia],
+	observaciones as [Observaciones],
+	puntos_fidelidad as [Puntos_Fidelidad],
+	nivel_cliente as [Nivel_Cliente]
+FROM Turismo_JLLB.Ventas.Cliente;
+
+-- Reserva Habitacion
+
+
+
+-- Reserva
+SELECT * FROM Ventas.Reserva;
+SELECT * FROM TURISMOPERU_JLLB.JLLB.Reserva;
+
+INSERT INTO Ventas.Reserva
+SELECT
+	codigo_reserva as [Codigo_Reserva],
+	id_cliente as [ID_Cliente],
+	id_paquete as [ID_Paquete],
+	id_empleado as [ID_Empleado],
+	id_alojamiento as [ID_Alojamiento],
+	id_habitacion as [ID_Habitacion],
+	fecha_reserva as [Fecha_Reserva],
+	fecha_inicio as [Fecha_Inicio],
+	fecha_fin as [Fecha_Termino],
+	numero_personas as [Numero_Persona],
+	precio_total as [Precio_Total],
+	id_estado_reserva as [ID_Estado_Reserva],
+	observaciones as [Observaciones],
+    GETDATE() AS [Fecha_Registro]
+FROM TURISMOPERU_JLLB.JLLB.Reserva
+WHERE id_habitacion <= 39;
+
+-- Pago
+select * from ventas.Pago
+select * from TURISMOPERU_JLLB.JLLB.pago
+
+INSERT INTO ventas.Pago
+SELECT 
+	id_reserva as [ID_Reserva],
+	id_medio_pago as [ID_Medio_Pago],
+	monto as [Monto],
+	fecha_pago as [Fecha_Pago],
+	numero_operacion as [Num_Operacion],
+	comprobante as [Comprobante],
+	estado as [Estado_Pago],
+	GETDATE() AS [Fecha_Registro]
+FROM TURISMOPERU_JLLB.JLLB.pago
+where id_reserva <=98;
+
+-- Proveedor_Alojamiento
+
+SELECT * FROM Hospedaje.Proveedor_Alojamiento;
+SELECT * FROM TURISMOPERU_JLLB.JLLB.proveedor_alojamiento
+
+INSERT INTO Hospedaje.Proveedor_Alojamiento
+SELECT 
+	id_persona as [ID_Persona],
+	id_alojamiento as [ID_Alojamiento],
+	getdate() as [Fecha_Registro]
+from TURISMOPERU_JLLB.JLLB.proveedor_alojamiento
+
+
+-- Reserva_Habitacion
+
+select * from Hospedaje.Reserva_Habitacion
+select * from TURISMOPERU_JLLB.JLLB.reserva_habitacion
+
+INSERT INTO Hospedaje.Reserva_Habitacion
+SELECT
+	id_reserva as [ID_Reserva],
+	id_habitacion as [ID_Habitacion],
+	fecha_checkin as [Fecha_CheckIN],
+	fecha_checkout as [Fecha_CheckOUT],
+	precio_noche as [Precio_Noche],
+	GETDATE() AS [Fecha_Registro]
+FROM TURISMOPERU_JLLB.JLLB.reserva_habitacion
+WHERE id_habitacion <= 39 and id_reserva <= 98
+
+
+
+-- Direccion cliente
+select * from Ventas.Direccion_Cliente;
+SELECT * FROM Turismo_JLLB.Ventas.direccion_cliente
+
+INSERT INTO Ventas.Direccion_Cliente
+SELECT 
+	idpersona as [ID_Persona],
+	iddireccion as [ID_Direccion],
+	tipo_direccion as [Tipo_Direccion],
+	estado_direccion as [Estado_Direccion],
+	getdate() as [Fecha_Registro],
+	es_principal as [Es_Principal]
+FROM Turismo_JLLB.Ventas.direccion_cliente
