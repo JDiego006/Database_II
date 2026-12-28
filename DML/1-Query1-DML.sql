@@ -474,7 +474,6 @@ SELECT
 	nivel_cliente as [Nivel_Cliente]
 FROM Turismo_JLLB.Ventas.Cliente;
 
--- Reserva Habitacion
 
 
 
